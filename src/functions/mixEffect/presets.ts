@@ -5,9 +5,8 @@ import { FeedbackId } from './feedbackId'
 // import { nextTransitionState } from './state'
 import { TransitionStyleChoice } from '../../model'
 // import { GoStreamState } from '../../state'
-import { getEnumKeyByValue } from '../../util'
+import { getSourceLabel } from '../../util'
 import { StreamDeck } from '../../connection/streamdeck'
-import { sourceID } from '../../connection/enums'
 // import { sourceID } from '../../enums'
 
 
@@ -18,7 +17,7 @@ const ptzSize = '18'
 export function create(deck: StreamDeck): CompanionPresetDefinitions {
 	const presets = {}
 
-	const InputSources = deck.state?deck.state.device.inputSources?.map((s) => ({ id: s, label: String(getEnumKeyByValue(sourceID, s))})):[];
+	const InputSources = deck.state?deck.state.device.inputSources?.map((s) => ({ id: s, label: getSourceLabel(deck.state?.device.inputNames, s)})):[];
 	for (const src of InputSources) {
 		presets[`Preview_${src.id}`] = {
 			type: 'button',

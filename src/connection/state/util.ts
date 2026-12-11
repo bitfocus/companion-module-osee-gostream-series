@@ -23,6 +23,7 @@ export function Create(): StreamDeckState {
             deviceModel:Model.Deck,
             
             inputSources:[],
+            inputNames:{},
             audioMixSources:[],
 
             multiSourceWindowCount:0,
