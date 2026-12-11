@@ -9,6 +9,9 @@ export interface deviceInfoT {
     deviceModel:Model
 
     inputSources:sourceID[]
+    // Names set on the unit ('src name' screen) for physical inputs 1-8,
+    // read via 'shortName'; a missing entry means no unit name was read
+    inputNames:{[sourceID:number]:string}
     audioMixSources:sourceID[]
     multiSourceWindowCount:number
     keyCount:number

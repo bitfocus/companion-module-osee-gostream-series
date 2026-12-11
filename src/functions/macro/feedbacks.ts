@@ -20,7 +20,7 @@ export function create(deck: StreamDeck): CompanionFeedbackDefinitions {
 					label: 'Macro Number (1-100)',
 					id: 'MacroIndex',
 					default: 1,
-					choices: getChoicesByMacro(),
+					choices: getChoicesByMacro(deck.state),
 				},
 				{
 					type: 'dropdown',

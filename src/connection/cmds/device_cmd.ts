@@ -29,6 +29,13 @@ export async function sync(_state: StreamDeckState, tcp: TCPHelper): Promise<boo
         { id: ActionId.VideoOutSourceList, type: ReqType.Get },
     ]
 
+    // Names set on the unit for the physical inputs. The unit silently
+    // ignores ids it does not have, so ask for the whole 1-8 range here;
+    // the replies are sorted out in update() below.
+    for (let id = 1; id <= 8; id++) {
+        cmds.push({ id: ActionId.ShortName, type: ReqType.Get, value: [id] })
+    }
+
     return await tcp.sendCommands(cmds)
 }
 
@@ -109,6 +116,15 @@ export function update(state: StreamDeckState, data: GoStreamCmd): boolean {
             var str = String(data.value)
             state.device.inputSources = str ? str.split(',').map(Number) : []
             break;
+
+        case ActionId.ShortName: {
+            // Reply shape: [sourceId, name]. Only physical inputs (1-8)
+            // carry a unit-set name; generated sources keep plain labels.
+            const id = Number(data.value![0]);
+            const name = String(data.value![1] ?? '');
+            if (id >= 1 && id <= 8 && name) state.device.inputNames[id] = name;
+            break;
+        }
 
         case ActionId.AudioMixerInputSourceList:
             var str = String(data.value)
