@@ -1,5 +1,6 @@
 import type { CompanionActionEvent, CompanionFeedbackInfo } from '@companion-module/base'
 import { DropdownChoice, DropdownChoiceId } from '@companion-module/base'
+import { sourceID } from './connection/enums'
 
 type DropdownSpec = {
 	choices: DropdownChoice[]
@@ -54,7 +55,21 @@ export function getEnumKeyByValue(enumObj:any, value:any) {
             return key;
         }
     }
-    return ''; 
+    return '';
+}
+
+/**
+ * Display label for a source id. Physical inputs (1-8) adopt the name
+ * set on the unit when one was read via 'shortName'; every other source
+ * (colour bars, MultiSource, media players, ...)
+ * keeps its plain enum label.
+ */
+export function getSourceLabel(inputNames: {[sourceId: number]: string} | undefined, id: number): string {
+    if (id >= 1 && id <= 8) {
+        const unitName = inputNames?.[id]
+        if (unitName) return unitName
+    }
+    return getEnumKeyByValue(sourceID, id) || String(id)
 }
 
 

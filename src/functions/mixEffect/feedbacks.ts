@@ -1,9 +1,9 @@
 import { combineRgb, CompanionFeedbackDefinitions } from '@companion-module/base'
-import { getEnumKeyByValue } from '../../util'
+import { getSourceLabel } from '../../util'
 import { FeedbackId } from './feedbackId'
 import { TransitionStyleChoice } from '../../model'
 import { StreamDeck } from '../../connection/streamdeck'
-import { EffectStyle, sourceID } from '../../connection/enums'
+import { EffectStyle } from '../../connection/enums'
 
 function createFeedbackName(name: string): string {
 	return 'MixEffect: ' + name
@@ -25,7 +25,7 @@ export function create(deck: StreamDeck): CompanionFeedbackDefinitions {
 					label: 'Source',
 					id: 'Source',
 					default: 0,
-					choices: deck.state?deck.state.device.inputSources.map((s) => ({ id: s, label: String(getEnumKeyByValue(sourceID, s))})):[],
+					choices: deck.state?deck.state.device.inputSources.map((s) => ({ id: s, label: getSourceLabel(deck.state?.device.inputNames, s)})):[],
 				},
 			],
 			callback: (feedback) => {
@@ -50,7 +50,7 @@ export function create(deck: StreamDeck): CompanionFeedbackDefinitions {
 					label: 'Source',
 					id: 'Source',
 					default: 0,
-					choices: deck.state?deck.state.device.inputSources?.map((s) => ({ id: s, label: String(getEnumKeyByValue(sourceID, s))})):[],
+					choices: deck.state?deck.state.device.inputSources?.map((s) => ({ id: s, label: getSourceLabel(deck.state?.device.inputNames, s)})):[],
 				},
 			],
 			callback: (feedback) => {

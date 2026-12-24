@@ -5,6 +5,7 @@ export enum ActionId {
 	DeviceId = 'deviceId',
 	DeviceName = 'deviceName',
 	InputList = 'inputList',
+	ShortName = 'shortName',
 	AudioMixerInputSourceList = 'audioMixerInputSourceList',
 	MultiSourceWindowCount = 'multiSourceWindowCount',
 	KeyCount = 'keyCount',

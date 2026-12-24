@@ -77,10 +77,13 @@ export const PlayBackEnableChoices = [
 ]
 
 //Macro
-export function getChoicesByMacro(): DropdownChoice[] {
+export function getChoicesByMacro(state?: StreamDeckState): DropdownChoice[] {
 	const Source: DropdownChoice[] = []
 	for (let i = 0; i < 100; i++) {
-		Source.push({ id: i, label: 'Macro' + (i + 1).toString() })
+		// Slots the unit reports a name for are labelled with that name;
+		// the full 0-99 range stays selectable either way.
+		const name = state?.macro.macros[i]?.name
+		Source.push({ id: i, label: name ? `Macro ${i + 1}: ${name}` : 'Macro' + (i + 1).toString() })
 	}
 	return Source
 }

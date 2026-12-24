@@ -2,8 +2,7 @@ import { CompanionVariableDefinition, CompanionVariableValues } from '@companion
 import { VariableId } from './variableId'
 import { TransitionStyleChoice } from '../../model'
 import { StreamDeckState } from '../../connection/state'
-import { getEnumKeyByValue } from '../../util'
-import { sourceID } from '../../connection/enums'
+import { getSourceLabel } from '../../util'
 
 export function create(_state: StreamDeckState): CompanionVariableDefinition[] {
 	return [
@@ -24,7 +23,7 @@ export function create(_state: StreamDeckState): CompanionVariableDefinition[] {
 
 export function getValues(state: StreamDeckState): CompanionVariableValues {
 	const newValues = {}
-	const inputSources = state.device.inputSources.map((item) =>getEnumKeyByValue(sourceID,item))
+	const inputSources = state.device.inputSources.map((item) => getSourceLabel(state.device.inputNames, item))
 	const transitionStyle = TransitionStyleChoice.map((item) => item.label)
 	newValues[VariableId.PVW_Source] = inputSources[state.effect.PvwSrc]
 	newValues[VariableId.PGM_Source] = inputSources[state.effect.PgmSrc]

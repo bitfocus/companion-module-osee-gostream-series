@@ -1,5 +1,5 @@
 import { Effect } from "../../connection/actionids"
-import { getOptNumber, getEnumKeyByValue } from '../../util'
+import { getOptNumber, getSourceLabel } from '../../util'
 
 import type { CompanionActionDefinitions } from '@companion-module/base'
 import { TransitionStyleChoice, WipeDirectionChoices, MixEfectSwitchChoices } from '../../model'
@@ -64,7 +64,7 @@ export function create(deck: StreamDeck): CompanionActionDefinitions {
 					label: 'Source',
 					id: 'Source',
 					default: sourceID.IN1,
-					choices: deck.state !== undefined ? deck.state.device.inputSources.map((s) => ({ id: s, label: String(getEnumKeyByValue(sourceID, s)) })) : []
+					choices: deck.state !== undefined ? deck.state.device.inputSources.map((s) => ({ id: s, label: getSourceLabel(deck.state?.device.inputNames, s) })) : []
 				},
 			],
 			callback: async (action) => {
@@ -80,7 +80,7 @@ export function create(deck: StreamDeck): CompanionActionDefinitions {
 					label: 'Source',
 					id: 'Source',
 					default: sourceID.IN1,
-					choices: deck.state !== undefined ? deck.state.device.inputSources.map((s) => ({ id: s, label: String(getEnumKeyByValue(sourceID, s)) })) : []
+					choices: deck.state !== undefined ? deck.state.device.inputSources.map((s) => ({ id: s, label: getSourceLabel(deck.state?.device.inputNames, s) })) : []
 				},
 			],
 			callback: async (action) => {
@@ -140,7 +140,7 @@ export function create(deck: StreamDeck): CompanionActionDefinitions {
 					label: 'Source',
 					id: 'transitionDipSource',
 					default: sourceID.Color,
-					choices: deck.state !== undefined ? deck.state.effect.dipFillSources.map((s) => ({ id: s, label: String(getEnumKeyByValue(sourceID, s)) })) : []
+					choices: deck.state !== undefined ? deck.state.effect.dipFillSources.map((s) => ({ id: s, label: getSourceLabel(deck.state?.device.inputNames, s) })) : []
 				},
 			],
 			callback: async (action) => {
@@ -309,7 +309,7 @@ export function create(deck: StreamDeck): CompanionActionDefinitions {
 					label: 'Source',
 					id: 'transitionWipeSource',
 					default: sourceID.Color,
-					choices: deck.state !== undefined ? deck.state.effect.wipeFillSource.map((s) => ({ id: s, label: String(getEnumKeyByValue(sourceID, s)) })) : []
+					choices: deck.state !== undefined ? deck.state.effect.wipeFillSource.map((s) => ({ id: s, label: getSourceLabel(deck.state?.device.inputNames, s) })) : []
 				},
 			],
 			callback: async (action) => {
